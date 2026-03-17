@@ -1,0 +1,26 @@
+User Management API - Project Documentation
+===========================================
+
+Phase 1: Writing and Enhancing API Code
+---------------------------------------
+* Scaffolding: I used Microsoft Copilot to generate the initial Minimal API boilerplate in Program.cs, replacing the default weather forecast code.
+* Model Generation: Copilot quickly created the `User` class with the required properties (Id, Name, Email, Department) and set up an in-memory List<User> to act as a mock database.
+* CRUD Operations: Copilot assisted in writing the logic for the GET, POST, PUT, and DELETE endpoints. 
+* Enhancements: With Copilot's help, I ensured the endpoints returned proper RESTful HTTP status codes, such as `201 Created` for a successful POST request and `204 No Content` for successful PUT and DELETE requests.
+
+Phase 2: Debugging API Code
+---------------------------
+* Identifying Bugs: I used Copilot to analyze the Phase 1 codebase. It identified missing input validation and a lack of exception handling that could lead to server crashes.
+* Adding Validation: I prompted Copilot to add validation to the POST and PUT endpoints. It generated logic to check for empty/null Name and Email fields, and basic email formatting (checking for '@'), returning a `400 Bad Request` if validation failed.
+* Error Handling: Copilot helped wrap all endpoint logic in `try-catch` blocks to catch unhandled exceptions, using `Results.Problem()` to safely return error messages.
+* Optimizing Responses: Copilot improved the `404 Not Found` responses by dynamically injecting the requested ID into the error message (e.g., "User with ID {id} not found").
+
+Phase 3: Implementing and Managing Middleware
+---------------------------------------------
+* Error-Handling Middleware: I used Copilot to generate a global exception handler. It catches unhandled errors and returns a standardized JSON response (`{"error": "Internal server error."}`) with a 500 status code, preventing the API from crashing.
+* Authentication Middleware: Copilot helped write middleware to intercept incoming requests and validate a mock Bearer token ("techhive-secure-token"). If the token is missing or invalid, it short-circuits the pipeline and returns a `401 Unauthorized` JSON response.
+* Logging Middleware: I prompted Copilot to create middleware that logs the HTTP method, request path, and outgoing response status code to the console for auditing purposes.
+* Pipeline Configuration: Copilot advised on the optimal pipeline order to ensure security and stability. I configured it as follows:
+  1. Error Handling (Catches issues from all subsequent layers)
+  2. Authentication (Blocks unauthorized users early)
+  3. Logging (Logs only authenticated requests)
